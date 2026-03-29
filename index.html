@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangga dan Dilla Holic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="Mahen - Seamin Tak Seiman (Official Lyric Video).mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="hearts"></div>
+
+    <button id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <h1>NUR FADILLA HOLIC</h1>
+        <button onclick="showPage('about')">Tentang Kita</button>
+        <button onclick="showPage('menu')">Mulai Game</button>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <h2>Tentang Kita</h2>
+        <p>Semua mulai dari tanggal 18 Februari 2026. Dari situ aku sama Dilla mutusin buat punya hubungan, walaupun dari awal udah sadar… ini gak bakal gampang. Sekarang udah lebih dari 1 bulan. Dan jujur, aku sama Dilla belum pernah jalan bareng, belum pernah ketemu langsung. Aku di Jawa Tengah, Dilla di Nusa Tenggara Barat. Jarak kita jauh, dan semua yang kita jalanin cuma lewat layar. Gak ada ketemu, gak ada gandengan, gak ada momen langsung bareng. Cuma chat, telpon, dan sabar yang kadang juga habis.</p>
+        <p>Selama 1 bulan ini, aku sama Dilla gak selalu baik-baik aja. Kita sering berantem, kadang karena hal kecil, kadang karena salah paham dari chat, kadang juga karena ego yang sama-sama keras. Cara ngomong kita kadang nyakitin. Sikap kita juga kadang bikin satu sama lain capek. Ada momen di mana rasanya berat banget buat jalanin ini. Apalagi kalau lagi kangen, tapi gak bisa apa-apa. Tapi di balik semua itu, aku sama Dilla masih di sini. Masih sama-sama bertahan, walaupun sering goyah.</p>
+        <p>Aku sadar, hubungan ini belum lama. Belum banyak kenangan nyata yang kita punya. Tapi justru dari awal yang gak mudah ini, kelihatan siapa yang beneran mau bertahan. Aku gak butuh hubungan yang sempurna. Aku cuma butuh kita yang sama-sama mau usaha. Kalau emang Dilla serius, aku juga bakal tetap di sini. Tapi kalau cuma setengah-setengah, hubungan sejauh ini bakal makin berat. Aku di sini bukan buat main-main. Aku milih Dilla, walaupun jarak kita jauh. Sekarang tinggal pilihan itu ada di Dilla.</p>
+        <button onclick="showPage('home')">Kembali</button>
+    </div>
+
+    <!-- Menu Page -->
+    <div id="menu" class="page">
+        <h2>Menu Game</h2>
+        <button onclick="showPage('game1')">Tebak Aku</button>
+        <button onclick="showPage('game2')">Pilih Jujur / Tantangan</button>
+        <button onclick="showPage('game3')">Quiz Tentang Kita</button>
+        <button onclick="showPage('home')">Kembali</button>
+    </div>
+
+    <!-- Game 1: Tebak Aku -->
+    <div id="game1" class="page">
+        <h2>Tebak Aku</h2>
+        <form id="quizForm1">
+            <div class="question">
+                <p>1. Aku paling suka makan apa?</p>
+                <label><input type="radio" name="q1" value="A"> A. Mie ayam</label><br>
+                <label><input type="radio" name="q1" value="B"> B. Nasi goreng</label><br>
+                <label><input type="radio" name="q1" value="C"> C. Seblak</label><br>
+                <label><input type="radio" name="q1" value="D"> D. Kamu</label><br>
+            </div>
+            <div class="question">
+                <p>2. Aku paling gak suka kalau kamu…</p>
+                <label><input type="radio" name="q2" value="A"> A. Telat bales chat</label><br>
+                <label><input type="radio" name="q2" value="B"> B. Ngilang tiba-tiba</label><br>
+                <label><input type="radio" name="q2" value="C"> C. Cuekin aku</label><br>
+                <label><input type="radio" name="q2" value="D"> D. Semua bener</label><br>
+            </div>
+            <div class="question">
+                <p>3. Aku kalau lagi bad mood biasanya…</p>
+                <label><input type="radio" name="q3" value="A"> A. Diam</label><br>
+                <label><input type="radio" name="q3" value="B"> B. Marah</label><br>
+                <label><input type="radio" name="q3" value="C"> C. Nunggu kamu nenangin</label><br>
+                <label><input type="radio" name="q3" value="D"> D. Campur semua</label><br>
+            </div>
+            <div class="question">
+                <p>4. Hal kecil yang bikin aku seneng itu…</p>
+                <label><input type="radio" name="q4" value="A"> A. Kamu perhatian</label><br>
+                <label><input type="radio" name="q4" value="B"> B. Kamu ngabarin</label><br>
+                <label><input type="radio" name="q4" value="C"> C. Kamu ingat hal kecil</label><br>
+                <label><input type="radio" name="q4" value="D"> D. Semua bener</label><br>
+            </div>
+            <button type="button" onclick="submitQuiz1()">Submit</button>
+        </form>
+        <button onclick="showPage('menu')">Kembali</button>
+    </div>
+
+    <!-- Game 2: Jujur / Tantangan -->
+    <div id="game2" class="page">
+        <h2>Jujur / Tantangan</h2>
+        <div class="question">
+            <h3 id="questionCategory"></h3>
+            <p id="questionText"></p>
+        </div>
+        <textarea id="answer" placeholder="Jawab di sini..."></textarea><br>
+        <button onclick="loadQuestion()">Pertanyaan Baru</button>
+        <button onclick="submitGame2()">Submit</button>
+        <button onclick="showPage('menu')">Kembali</button>
+    </div>
+
+    <!-- Game 3: Quiz Tentang Kita -->
+    <div id="game3" class="page">
+        <h2>Quiz Tentang Kita</h2>
+        <form id="quizForm3">
+            <div class="question">
+                <p>1. Kita pertama kali kenal di mana?</p>
+                <label><input type="radio" name="q1" value="A"> A. Sekolah</label><br>
+                <label><input type="radio" name="q1" value="B"> B. Chat</label><br>
+                <label><input type="radio" name="q1" value="C"> C. Teman kenalin</label><br>
+                <label><input type="radio" name="q1" value="D"> D. Online</label><br>
+            </div>
+            <div class="question">
+                <p>2. Tanggal jadian kita?</p>
+                <label><input type="radio" name="q2" value="A"> A. 19 Januari 2026</label><br>
+                <label><input type="radio" name="q2" value="B"> B. 14 Januari 2026</label><br>
+                <label><input type="radio" name="q2" value="C"> C. 12 Juni 2026</label><br>
+                <label><input type="radio" name="q2" value="D"> D. 18 Februari 2026</label><br>
+            </div>
+            <div class="question">
+                <p>3. Siapa yang pertama kali bilang sayang? 😏</p>
+                <label><input type="radio" name="q3" value="A"> A. Cowo</label><br>
+                <label><input type="radio" name="q3" value="B"> B. Cewe</label><br>
+                <label><input type="radio" name="q3" value="C"> C. Barengan</label><br>
+                <label><input type="radio" name="q3" value="D"> D. Gak inget</label><br>
+            </div>
+            <div class="question">
+                <p>4. Kalau lagi berantem, siapa yang biasanya ngalah duluan?</p>
+                <label><input type="radio" name="q4" value="A"> A. Cowo</label><br>
+                <label><input type="radio" name="q4" value="B"> B. Cewe</label><br>
+                <label><input type="radio" name="q4" value="C"> C. Tergantung mood</label><br>
+                <label><input type="radio" name="q4" value="D"> D. Gak ada yang mau ngalah</label><br>
+            </div>
+            <div class="question">
+                <p>5. Tempat yang pengen kita kunjungin bareng?</p>
+                <label><input type="radio" name="q5" value="A"> A. Pantai</label><br>
+                <label><input type="radio" name="q5" value="B"> B. Hotel</label><br>
+                <label><input type="radio" name="q5" value="C"> C. Mall</label><br>
+                <label><input type="radio" name="q5" value="D"> D. Rumah aja</label><br>
+            </div>
+            <button type="button" onclick="submitQuiz3()">Submit</button>
+        </form>
+        <button onclick="showPage('menu')">Kembali</button>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getDatabase, ref, set, push } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+        // Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyD_example_api_key", // Ganti dengan apiKey asli
+            authDomain: "ranggadillaholic.firebaseapp.com",
+            databaseURL: "https://ranggadillaholic-default-rtdb.asia-southeast1.firebasedatabase.app/",
+            projectId: "ranggadillaholic",
+            storageBucket: "ranggadillaholic.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // Make database available globally
+        window.database = database;
+        window.ref = ref;
+        window.set = set;
+        window.push = push;
+    </script>
+</body>
+</html>
